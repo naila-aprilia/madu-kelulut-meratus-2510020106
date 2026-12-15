@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  PANDUAN MEMBACA produk.html  (Madu Kelulut Meratus)
+  Naila Aprilia - 2510020106
+=====================================================================
+ 
+  Urutan halaman dari atas ke bawah:
+ 
+  1. <head>     Pengaturan halaman (judul tab, file CSS).
+  2. HEADER     Navbar yang sama dengan halaman lain.
+                Menu "Produk" ditandai class="aktif".
+  3. TABEL      Daftar produk dan harga (class "tabel-produk").
+                Struktur tabel:
+                - <caption>  judul tabel
+                - <thead>    baris judul kolom
+                - <tbody>    isi: satu baris per produk
+                - <tfoot>    catatan di bawah tabel
+  4. FOOTER     Kontak WhatsApp, hak cipta, nama dan NIM.
+  5. <script>   JavaScript (menu hamburger), dimuat paling akhir.
+ 
+  MEMBACA rowspan PADA TABEL INI
+  - "Madu Kelulut" memakai rowspan="2" -> menggabung 2 baris
+    (produk 1 dan 2). Karena itu baris produk 2 tidak punya sel
+    Kategori lagi.
+  - "Olahan Lebah" memakai rowspan="3" -> menggabung produk 3, 4, 5.
+  - "Paket" hanya 1 baris, jadi tidak perlu rowspan.
+ 
+  PERBAIKAN DARI VERSI SEBELUMNYA
+  1. Menu: <ul> kosong di dalam <ul> dihapus. Sebelumnya id="menu"
+     menempel di elemen kosong, sehingga tombol hamburger tidak jalan.
+  2. Tombol hamburger diberi type="button" dan aria-label.
+  3. Pembungkus tabel diberi class tambahan "tabel-gulir" agar tabel
+     bisa digeser ke samping di ponsel (tidak terpotong).
+  4. Judul kolom diberi scope="col" (membantu pembaca layar).
+  5. Foto produk diberi loading="lazy" (dimuat saat hampir terlihat).
+  6. Ditambah meta description.
+=====================================================================
+-->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daftar produk dan harga Madu Kelulut Meratus: madu kelulut, propolis, bee pollen, sarang madu, dan hampers.">
+ 
+    <title>Produk - Madu Kelulut Meratus - Naila Aprilia - 2510020106</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+ 
+<body>
+ 
+    <!-- ============================================================
+         HEADER / NAVBAR (sama di semua halaman)
+         ============================================================ -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Madu Kelulut <span>Meratus</span>
+        </a>
+ 
+        <!-- Tombol hamburger: hanya tampil di ponsel -->
+        <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu">&#9776;</button>
+ 
+        <nav>
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html" class="aktif">Produk</a></li>
+                <li><a href="pesan.html">Pesan</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+ 
+ 
+    <!-- ============================================================
+         KONTEN UTAMA
+         ============================================================ -->
+    <main class="kontainer">
+ 
+        <h2 class="judul-bagian">Daftar Produk &amp; Harga</h2>
+ 
+        <!-- Pembungkus tabel; "tabel-gulir" membuat tabel bisa digeser
+             ke samping di layar kecil -->
+        <div class="kontainer-tabel tabel-gulir">
+ 
+            <table class="tabel-produk">
+ 
+                <caption>Daftar Harga Produk Madu Kelulut Meratus 2026</caption>
+ 
+                <thead>
+                    <tr>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">No</th>
+                        <th scope="col">Foto</th>
+                        <th scope="col">Nama Produk</th>
+                        <th scope="col">Keterangan</th>
+                        <th scope="col">Harga</th>
+                    </tr>
+                </thead>
+ 
+                <tbody>
+                    <!-- Kategori "Madu Kelulut": menggabung 2 baris -->
+                    <tr>
+                        <td rowspan="2">Madu Kelulut</td>
+                        <td>1</td>
+                        <td><img src="img/madu-250ml.jpg" alt="Madu Kelulut 250 ml" loading="lazy"></td>
+                        <td>Madu Kelulut 250 ml</td>
+                        <td>Madu kelulut murni dalam kemasan 250 ml.</td>
+                        <td>Rp45.000 / botol</td>
+                    </tr>
+ 
+                    <tr>
+                        <td>2</td>
+                        <td><img src="img/madu-500ml.jpg" alt="Madu Kelulut 500 ml" loading="lazy"></td>
+                        <td>Madu Kelulut 500 ml</td>
+                        <td>Madu kelulut murni dalam kemasan 500 ml.</td>
+                        <td>Rp85.000 / botol</td>
+                    </tr>
+ 
+                    <!-- Kategori "Olahan Lebah": menggabung 3 baris -->
+                    <tr>
+                        <td rowspan="3">Olahan Lebah</td>
+                        <td>3</td>
+                        <td><img src="img/propolis.jpg" alt="Propolis" loading="lazy"></td>
+                        <td>Propolis</td>
+                        <td>Produk olahan lebah dalam kemasan praktis.</td>
+                        <td>Rp60.000 / botol</td>
+                    </tr>
+ 
+                    <tr>
+                        <td>4</td>
+                        <td><img src="img/bee-polen.jpeg" alt="Bee Pollen" loading="lazy"></td>
+                        <td>Bee Pollen</td>
+                        <td>Produk pollen lebah dalam kemasan.</td>
+                        <td>Rp50.000 / kemasan</td>
+                    </tr>
+ 
+                    <tr>
+                        <td>5</td>
+                        <td><img src="img/sarang-madu-kelulut.jpeg" alt="Sarang Madu Kelulut" loading="lazy"></td>
+                        <td>Sarang Madu Kelulut</td>
+                        <td>Produk sarang lebah kelulut dalam kemasan.</td>
+                        <td>Rp75.000 / kemasan</td>
+                    </tr>
+ 
+                    <!-- Kategori "Paket": hanya 1 baris -->
+                    <tr>
+                        <td>Paket</td>
+                        <td>6</td>
+                        <td><img src="img/hampers-madu-kelulut.jpeg" alt="Hampers Madu Kelulut" loading="lazy"></td>
+                        <td>Hampers Madu Kelulut</td>
+                        <td>Paket madu kelulut yang cocok dijadikan hadiah.</td>
+                        <td>Rp275.000 / paket</td>
+                    </tr>
+                </tbody>
+ 
+                <tfoot>
+                    <tr>
+                        <td colspan="6">
+                            *Harga dapat berubah sewaktu-waktu. Silakan hubungi kami untuk informasi lebih lanjut.
+                        </td>
+                    </tr>
+                </tfoot>
+ 
+            </table>
+ 
+        </div>
+ 
+    </main>
+ 
+ 
+    <!-- ============================================================
+         FOOTER (sama di semua halaman; nama dan NIM wajib ada)
+         ============================================================ -->
+    <footer class="footer-baru">
+ 
+        <div class="footer-konten">
+            <h2>Madu Kelulut Meratus</h2>
+ 
+            <p>
+                Menghadirkan keunikan madu kelulut
+                dari kekayaan alam Meratus.
+            </p>
+ 
+            <div class="footer-kontak">
+                <span>Hubungi kami melalui WhatsApp</span>
+                <a href="https://wa.me/6282254849038"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+ 
+        <div class="footer-bawah">
+            <p>&copy; 2026 Madu Kelulut Meratus. All Rights Reserved.</p>
+            <p>Naila Aprilia - 2510020106</p>
+        </div>
+ 
+    </footer>
+ 
+    <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+ 

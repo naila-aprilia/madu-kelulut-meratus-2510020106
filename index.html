@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  PANDUAN MEMBACA index.html  (Madu Kelulut Meratus)
+  Naila Aprilia - 2510020106
+=====================================================================
+ 
+  Halaman ini disusun dari atas ke bawah seperti berikut:
+ 
+  1. <head>      Pengaturan halaman (judul tab, font, file CSS).
+  2. HEADER      Navbar: logo di kiri, menu di kanan.
+                 Di ponsel menu disembunyikan, dibuka dengan tombol ☰.
+  3. HERO        Banner besar di paling atas dengan tombol "Lihat Produk".
+  4. PRODUK      Kartu produk unggulan (CSS Grid: 3 kolom di laptop,
+                 2 di tablet, 1 di ponsel).
+  5. KEUNGGULAN  Alasan memilih Madu Kelulut Meratus.
+  6. CARA PESAN  Tiga langkah memesan.
+  7. JAM         Jam operasional.
+  8. FOOTER      Kontak WhatsApp, hak cipta, nama dan NIM.
+  9. <script>    JavaScript (menu hamburger) dimuat PALING AKHIR,
+                 supaya semua elemen HTML sudah ada saat JavaScript jalan.
+ 
+  HUBUNGAN HTML - CSS - JAVASCRIPT
+  - class="..."  -> dipakai CSS (css/style.css) untuk tampilan.
+  - id="..."     -> dipakai JavaScript (js/script.js) untuk mencari elemen.
+                    Di halaman ini: id="hamburger" dan id="menu".
+ 
+  PERBAIKAN DARI VERSI SEBELUMNYA
+  1. Menu hamburger: dulu ada <ul> kosong di dalam <ul>, sehingga id="menu"
+     menempel di elemen kosong dan tombol ☰ tidak membuka menu. Sekarang
+     hanya ada satu <ul class="menu" id="menu">.
+  2. Tombol hamburger diberi type="button" dan aria-label (aksesibilitas).
+  3. Kartu produk diberi harga (class "harga") sesuai halaman Pesan.
+  4. Ditambah meta description (ringkasan halaman untuk mesin pencari).
+  5. Gambar diberi loading="lazy" (dimuat saat hampir terlihat, lebih ringan).
+  6. Ditambah tombol "Lihat Semua Produk" di bawah kartu.
+=====================================================================
+-->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Madu Kelulut Meratus menghadirkan madu kelulut alami, propolis, bee pollen, dan sarang madu dari kekayaan alam Meratus.">
+ 
+    <title>Beranda - Madu Kelulut Meratus - Naila Aprilia - 2510020106</title>
+ 
+    <!-- Font dari Google Fonts: Montserrat (judul) dan DM Sans (teks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+ 
+    <!-- File CSS eksternal: satu file untuk semua halaman -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+ 
+<body>
+ 
+    <!-- ============================================================
+         HEADER / NAVBAR
+         Urutan: logo -> tombol hamburger -> menu.
+         Tombol hamburger hanya tampil di ponsel (diatur CSS).
+         ============================================================ -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Madu Kelulut <span>Meratus</span>
+        </a>
+ 
+        <!-- id="hamburger" dicari oleh JavaScript untuk menangkap klik -->
+        <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu">&#9776;</button>
+ 
+        <nav>
+            <!-- id="menu" diberi/dicabut class "tampil" oleh JavaScript -->
+            <ul class="menu" id="menu">
+                <li><a href="index.html" class="aktif">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="pesan.html">Pesan</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+ 
+ 
+    <!-- ============================================================
+         KONTEN UTAMA
+         ============================================================ -->
+    <main>
+ 
+        <!-- HERO BANNER: sapaan utama + tombol ajakan -->
+        <section class="hero">
+            <h1>Manisnya Alam, Murni dari Meratus</h1>
+            <p>Nikmati keunikan madu kelulut alami dari kekayaan alam Meratus.</p>
+            <a href="produk.html" class="tombol">Lihat Produk</a>
+        </section>
+ 
+        <!-- PRODUK UNGGULAN
+             .daftar-kartu = pembungkus (CSS Grid)
+             .kartu        = satu kartu produk -->
+        <section class="kontainer">
+            <h2 class="judul-bagian">Produk Unggulan</h2>
+ 
+            <div class="daftar-kartu">
+ 
+                <div class="kartu">
+                    <img src="img/madu-250ml.jpg" alt="Madu Kelulut 250ml" loading="lazy">
+                    <h3>Madu Kelulut 250ml</h3>
+                    <p>Madu kelulut alami dalam kemasan praktis.</p>
+                    <p class="harga">Rp45.000</p>
+                </div>
+ 
+                <div class="kartu">
+                    <img src="img/madu-500ml.jpg" alt="Madu Kelulut 500ml" loading="lazy">
+                    <h3>Madu Kelulut 500ml</h3>
+                    <p>Madu kelulut dengan ukuran kemasan lebih besar.</p>
+                    <p class="harga">Rp85.000</p>
+                </div>
+ 
+                <div class="kartu">
+                    <img src="img/propolis.jpg" alt="Propolis" loading="lazy">
+                    <h3>Propolis</h3>
+                    <p>Produk olahan lebah dari Madu Kelulut Meratus.</p>
+                    <p class="harga">Rp60.000</p>
+                </div>
+ 
+                <div class="kartu">
+                    <img src="img/bee-polen.jpeg" alt="Bee Pollen" loading="lazy">
+                    <h3>Bee Pollen</h3>
+                    <p>Produk pollen lebah dalam kemasan.</p>
+                    <p class="harga">Rp50.000</p>
+                </div>
+ 
+                <div class="kartu">
+                    <img src="img/sarang-madu-kelulut.jpeg" alt="Sarang Madu Kelulut" loading="lazy">
+                    <h3>Sarang Madu Kelulut</h3>
+                    <p>Produk sarang lebah kelulut dalam kemasan.</p>
+                    <p class="harga">Rp75.000</p>
+                </div>
+ 
+            </div>
+ 
+            <!-- Tombol menuju katalog lengkap (memakai class .tombol yang sudah ada) -->
+            <p class="tengah">
+                <div class="aksi-produk">
+                    <a href="produk.html" class="tombol">
+                        Lihat Semua Produk →
+    </a>
+</div>            </p>
+        </section>
+ 
+        <!-- KEUNGGULAN PRODUK -->
+        <section class="keunggulan">
+            <h2>Mengapa Memilih Kami?</h2>
+ 
+            <p>
+                Kami menghadirkan beragam produk madu kelulut dan olahan lebah
+                dengan mengutamakan keunikan cita rasa serta kekayaan alam Meratus
+                untuk memberikan pilihan terbaik bagi pelanggan.
+            </p>
+ 
+            <ul>
+                <li>
+                    <strong>Produk Alami</strong>
+                    <p>
+                        Menghadirkan madu kelulut yang berasal
+                        dari alam dan memiliki cita rasa khas.
+                    </p>
+                </li>
+ 
+                <li>
+                    <strong>Beragam Pilihan Produk</strong>
+                    <p>
+                        Menyediakan berbagai pilihan produk,
+                        mulai dari madu kelulut, propolis,
+                        bee pollen, hingga sarang madu.
+                    </p>
+                </li>
+ 
+                <li>
+                    <strong>Produk Khas Meratus</strong>
+                    <p>
+                        Memperkenalkan kekayaan alam Meratus
+                        melalui produk madu kelulut dan
+                        olahan lebah.
+                    </p>
+                </li>
+ 
+                <li>
+                    <strong>Pilihan Kemasan</strong>
+                    <p>
+                        Menyediakan pilihan ukuran dan kemasan
+                        produk yang dapat disesuaikan dengan
+                        kebutuhan pelanggan.
+                    </p>
+                </li>
+ 
+                <li>
+                    <strong>Pemesanan Mudah</strong>
+                    <p>
+                        Pelanggan dapat melihat katalog produk
+                        dan melakukan pemesanan melalui
+                        halaman website yang tersedia.
+                    </p>
+                </li>
+ 
+                <li>
+                    <strong>Pelayanan Pelanggan</strong>
+                    <p>
+                        Menyediakan kontak WhatsApp untuk
+                        membantu pelanggan memperoleh informasi
+                        mengenai produk dan pemesanan.
+                    </p>
+                </li>
+            </ul>
+        </section>
+ 
+ 
+        <!-- CARA MEMESAN: tiga langkah bernomor -->
+        <section class="cara-pesan-baru">
+ 
+            <div class="judul-bawah">
+                <span class="label-bagian">PANDUAN PEMESANAN</span>
+                <h2>Cara Memesan</h2>
+                <p>Pesan produk favorit Anda dengan mudah melalui tiga langkah berikut.</p>
+            </div>
+ 
+            <div class="langkah-baru">
+ 
+                <div class="langkah-item">
+                    <span>01</span>
+                    <h3>Pilih Produk</h3>
+                    <p>Lihat pilihan produk melalui <a href="produk.html">halaman Produk</a>.</p>
+                </div>
+ 
+                <div class="langkah-item">
+                    <span>02</span>
+                    <h3>Tentukan Pilihan</h3>
+                    <p>Tentukan jenis dan ukuran produk yang ingin dipesan.</p>
+                </div>
+ 
+                <div class="langkah-item">
+                    <span>03</span>
+                    <h3>Lakukan Pemesanan</h3>
+                    <p>Isi formulir di <a href="pesan.html">halaman Pesan</a> atau hubungi kami lewat WhatsApp.</p>
+                </div>
+ 
+            </div>
+ 
+        </section>
+ 
+ 
+        <!-- JAM OPERASIONAL -->
+        <section class="jam-operasional-baru">
+ 
+            <div class="judul-bawah">
+                <span class="label-bagian">WAKTU PELAYANAN</span>
+                <h2>Jam Operasional</h2>
+                <p>Berikut jadwal pelayanan Madu Kelulut Meratus.</p>
+            </div>
+ 
+            <div class="daftar-jam">
+ 
+                <div class="jam-item">
+                    <span>Senin - Jumat</span>
+                    <strong>08.00 - 17.00 WITA</strong>
+                </div>
+ 
+                <div class="jam-item">
+                    <span>Sabtu</span>
+                    <strong>08.00 - 15.00 WITA</strong>
+                </div>
+ 
+                <div class="jam-item">
+                    <span>Minggu</span>
+                    <strong class="tutup">Tutup</strong>
+                </div>
+ 
+            </div>
+ 
+        </section>
+ 
+    </main>
+ 
+ 
+    <!-- ============================================================
+         FOOTER: sama di semua halaman (nama dan NIM wajib ada)
+         ============================================================ -->
+    <footer class="footer-baru">
+ 
+        <div class="footer-konten">
+            <h2>Madu Kelulut Meratus</h2>
+ 
+            <p>
+                Menghadirkan keunikan madu kelulut
+                dari kekayaan alam Meratus.
+            </p>
+ 
+            <div class="footer-kontak">
+                <span>Hubungi kami melalui WhatsApp</span>
+                <a href="https://wa.me/6282254849038"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+ 
+        <div class="footer-bawah">
+            <p>&copy; 2026 Madu Kelulut Meratus. All Rights Reserved.</p>
+            <p>Naila Aprilia - 2510020106</p>
+        </div>
+ 
+    </footer>
+ 
+    <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+ 

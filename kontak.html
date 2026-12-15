@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  PANDUAN MEMBACA kontak.html  (Madu Kelulut Meratus)
+  Naila Aprilia - 2510020106
+=====================================================================
+ 
+  Urutan halaman dari atas ke bawah:
+ 
+  1. <head>     Pengaturan halaman (judul tab, file CSS).
+  2. HEADER     Navbar yang sama dengan halaman lain.
+                Menu "Kontak" ditandai class="aktif".
+  3. LOKASI     Tabel cabang (class "tabel-produk", sama dengan tabel
+                di halaman Produk). Memakai rowspan dan colspan untuk
+                menggabung sel.
+  4. KRITIK     Formulir kritik dan saran (class "form-pesan", sama
+                dengan formulir di halaman Pesan).
+  5. FOOTER     Kontak WhatsApp, hak cipta, nama dan NIM.
+  6. <script>   JavaScript (menu hamburger), dimuat paling akhir.
+ 
+  HUBUNGAN HTML - CSS - JAVASCRIPT
+  - class="..."  -> dipakai CSS untuk tampilan.
+  - id="..."     -> dipakai JavaScript. Di sini: id="hamburger" dan
+                    id="menu" (untuk tombol dan menu di ponsel).
+ 
+  PERBAIKAN DARI VERSI SEBELUMNYA
+  1. Menu: dulu ada <ul> kosong di dalam <ul>, sehingga id="menu"
+     menempel di elemen kosong dan tombol hamburger tidak berfungsi.
+     Sekarang hanya satu <ul class="menu" id="menu">.
+  2. Tombol hamburger diberi type="button" dan aria-label.
+  3. Tabel dibungkus <div class="tabel-gulir"> agar di ponsel bisa
+     digeser ke samping, tidak terpotong.
+  4. Judul kolom diberi scope="col" (membantu pembaca layar).
+  5. Isian nama dan email diberi autocomplete agar browser bisa
+     mengisi otomatis.
+=====================================================================
+-->
+<html lang="id">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lokasi cabang dan formulir kritik dan saran Madu Kelulut Meratus.">
+ 
+    <title>Kontak - Madu Kelulut Meratus - Naila Aprilia - 2510020106</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+ 
+<body>
+ 
+    <!-- ============================================================
+         HEADER / NAVBAR (sama di semua halaman)
+         ============================================================ -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Madu Kelulut <span>Meratus</span>
+        </a>
+ 
+        <!-- Tombol hamburger: hanya tampil di ponsel -->
+        <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu">&#9776;</button>
+ 
+        <nav>
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="pesan.html">Pesan</a></li>
+                <li><a href="kontak.html" class="aktif">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+ 
+    <!-- ============================================================
+         KONTEN UTAMA
+         ============================================================ -->
+    <main class="kontainer">
+ 
+        <!-- LOKASI CABANG -->
+        <section>
+            <h2 class="judul-bagian">Lokasi Cabang</h2>
+ 
+            <!-- Pembungkus ini membuat tabel bisa digeser di layar kecil -->
+            <div class="tabel-gulir">
+                <table class="tabel-produk">
+ 
+                    <caption>
+                        Daftar Lokasi Cabang Madu Kelulut Meratus
+                    </caption>
+ 
+                    <thead>
+                        <!-- Baris 1: "Wilayah" menggabung 2 baris (rowspan),
+                             "Informasi Cabang" menggabung 4 kolom (colspan) -->
+                        <tr>
+                            <th rowspan="2" class="kolom-wilayah" scope="col">Wilayah</th>
+                            <th colspan="4" scope="colgroup">Informasi Cabang</th>
+                        </tr>
+ 
+                        <!-- Baris 2: judul keempat kolom di bawah "Informasi Cabang" -->
+                        <tr>
+                            <th scope="col">Nama Cabang</th>
+                            <th scope="col">Alamat</th>
+                            <th scope="col">Jam Buka</th>
+                            <th scope="col">Telepon</th>
+                        </tr>
+                    </thead>
+ 
+                    <tbody>
+                        <!-- "Kalimantan Selatan" menggabung 3 baris (rowspan="3"),
+                             jadi baris 2 dan 3 tidak perlu sel Wilayah lagi -->
+                        <tr>
+                            <td rowspan="3" class="kolom-wilayah">Kalimantan Selatan</td>
+                            <td>Cabang Banjarbaru</td>
+                            <td>Jl. Contoh Banjarbaru</td>
+                            <td>08.00 - 17.00</td>
+                            <td>0822-8976-9087</td>
+                        </tr>
+ 
+                        <tr>
+                            <td>Cabang Banjarmasin</td>
+                            <td>Jl. Contoh Banjarmasin</td>
+                            <td>08.00 - 17.00</td>
+                            <td>0824-9028-7283</td>
+                        </tr>
+ 
+                        <tr>
+                            <td>Cabang Kandangan</td>
+                            <td>Jl. Contoh Kandangan</td>
+                            <td>08.00 - 17.00</td>
+                            <td>0854-7645-9087</td>
+                        </tr>
+                    </tbody>
+ 
+                </table>
+            </div>
+        </section>
+ 
+        <!-- FORMULIR KRITIK DAN SARAN -->
+        <section>
+ 
+            <h2 class="judul-bagian">Kritik dan Saran</h2>
+ 
+            <p class="intro-form">
+                Silakan isi formulir berikut untuk memberikan
+                kritik, saran, dan penilaian terhadap
+                Madu Kelulut Meratus.
+            </p>
+ 
+            <form class="form-pesan" action="" method="get">
+ 
+                <fieldset>
+                    <legend>Formulir Kritik dan Saran</legend>
+ 
+                    <p>
+                        <label for="nama">Nama Lengkap</label><br>
+                        <input type="text" id="nama" name="nama"
+                            placeholder="Masukkan nama Anda"
+                            autocomplete="name" required>
+                    </p>
+ 
+                    <p>
+                        <label for="email">Email</label><br>
+                        <input type="email" id="email" name="email"
+                            placeholder="Contoh: nama@gmail.com"
+                            autocomplete="email" required>
+                    </p>
+ 
+                    <p>
+                        <label for="kategori">Kategori</label><br>
+ 
+                        <select id="kategori" name="kategori" required>
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="produk">Kualitas Produk</option>
+                            <option value="pelayanan">Pelayanan</option>
+                            <option value="pemesanan">Pemesanan</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </p>
+ 
+                    <p>
+                        <label>Penilaian (1-5):</label><br>
+ 
+                        <input type="radio" id="nilai1"
+                            name="penilaian" value="1" required>
+                        <label for="nilai1">1</label>
+ 
+                        <input type="radio" id="nilai2"
+                            name="penilaian" value="2">
+                        <label for="nilai2">2</label>
+ 
+                        <input type="radio" id="nilai3"
+                            name="penilaian" value="3">
+                        <label for="nilai3">3</label>
+ 
+                        <input type="radio" id="nilai4"
+                            name="penilaian" value="4">
+                        <label for="nilai4">4</label>
+ 
+                        <input type="radio" id="nilai5"
+                            name="penilaian" value="5">
+                        <label for="nilai5">5</label>
+                    </p>
+ 
+                    <p>
+                        <label for="saran">Kritik dan Saran</label><br>
+ 
+                        <textarea id="saran" name="saran"
+                            rows="5" cols="40"
+                            placeholder="Tuliskan kritik dan saran Anda"
+                            required></textarea>
+                    </p>
+ 
+                    <p>
+                        <input type="checkbox" id="persetujuan"
+                            name="persetujuan" value="ya">
+ 
+                        <label for="persetujuan">
+                            Saya bersedia dihubungi kembali.
+                        </label>
+                    </p>
+ 
+                </fieldset>
+ 
+                <p>
+                    <button type="submit">Kirim</button>
+                    <button type="reset">Ulangi</button>
+                </p>
+ 
+            </form>
+ 
+        </section>
+ 
+    </main>
+ 
+ 
+    <!-- ============================================================
+         FOOTER (sama di semua halaman; nama dan NIM wajib ada)
+         ============================================================ -->
+    <footer class="footer-baru">
+ 
+        <div class="footer-konten">
+            <h2>Madu Kelulut Meratus</h2>
+ 
+            <p>
+                Menghadirkan keunikan madu kelulut
+                dari kekayaan alam Meratus.
+            </p>
+ 
+            <div class="footer-kontak">
+                <span>Hubungi kami melalui WhatsApp</span>
+                <a href="https://wa.me/6282254849038"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+ 
+        <div class="footer-bawah">
+            <p>&copy; 2026 Madu Kelulut Meratus. All Rights Reserved.</p>
+            <p>Naila Aprilia - 2510020106</p>
+        </div>
+ 
+    </footer>
+ 
+    <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+ 

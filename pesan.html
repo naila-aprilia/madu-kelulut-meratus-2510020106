@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  PANDUAN MEMBACA pesan.html  (Madu Kelulut Meratus)
+  Naila Aprilia - 2510020106
+=====================================================================
+ 
+  Urutan halaman dari atas ke bawah:
+ 
+  1. <head>     Pengaturan halaman (judul tab, file CSS).
+  2. HEADER     Navbar yang sama dengan halaman lain.
+                Menu "Pesan" ditandai class="aktif".
+  3. FORMULIR   Dua kelompok isian (fieldset):
+                a. Data Pemesan   : nama, WhatsApp, email, alamat
+                b. Detail Pesanan : produk, jumlah, tanggal, pembayaran
+                Lalu Total Bayar, pesan kesalahan, dan tombol kirim.
+  4. RINGKASAN  Kotak hijau yang dimunculkan JavaScript setelah
+                pesanan berhasil dikirim.
+  5. FOOTER     Kontak WhatsApp, hak cipta, nama dan NIM.
+  6. <script>   JavaScript, dimuat paling akhir.
+ 
+  ID YANG DIPAKAI JAVASCRIPT (js/script.js) - JANGAN DIUBAH SEMBARANGAN
+  - hamburger, menu  : tombol dan menu di ponsel
+  - formPesan        : formulir (untuk menangkap event "submit")
+  - nama, wa         : isian yang divalidasi
+  - produk, jumlah   : dipakai menghitung total
+  - total            : tempat tulisan Total Bayar
+  - pesanError       : tempat pesan kesalahan berwarna merah
+  - ringkasan        : kotak hijau ringkasan pesanan
+ 
+  Value setiap <option> pada pilihan produk berisi harga dalam angka
+  tanpa titik (contoh 45000). JavaScript membacanya dengan parseInt().
+ 
+  PERBAIKAN DARI VERSI SEBELUMNYA
+  1. Menu: <ul> kosong di dalam <ul> dihapus. Sebelumnya id="menu"
+     menempel di elemen kosong, sehingga tombol hamburger tidak jalan.
+  2. DITAMBAH <div id="ringkasan" class="ringkasan"></div> setelah
+     </form>. Tanpa elemen ini JavaScript error saat tombol Kirim
+     Pesanan ditekan dan kotak ringkasan tidak pernah muncul.
+  3. Tombol hamburger diberi type="button" dan aria-label.
+  4. Isian nama, WhatsApp, email, dan alamat diberi autocomplete.
+  5. Isian WhatsApp diberi inputmode="numeric" (keyboard angka di HP).
+=====================================================================
+-->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulir pemesanan produk Madu Kelulut Meratus dengan total bayar otomatis.">
+ 
+    <title>Pesan - Madu Kelulut Meratus - Naila Aprilia - 2510020106</title>
+ 
+    <link rel="stylesheet" href="css/style.css">
+</head>
+ 
+<body>
+ 
+    <!-- ============================================================
+         HEADER / NAVBAR (sama di semua halaman)
+         ============================================================ -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Madu Kelulut <span>Meratus</span>
+        </a>
+ 
+        <!-- Tombol hamburger: hanya tampil di ponsel -->
+        <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu">&#9776;</button>
+ 
+        <nav>
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="pesan.html" class="aktif">Pesan</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+ 
+ 
+    <!-- ============================================================
+         KONTEN UTAMA
+         ============================================================ -->
+    <main class="kontainer">
+ 
+        <h2 class="judul-bagian">Formulir Pemesanan</h2>
+ 
+        <p class="intro-form">
+            Silakan lengkapi formulir berikut untuk melakukan
+            pemesanan produk Madu Kelulut Meratus.
+        </p>
+ 
+        <!-- id="formPesan" dipakai JavaScript untuk validasi saat dikirim -->
+            <form class="form-pesan" id="formPesan" action="#" method="post"> 
+            <!-- DATA PEMESAN -->
+            <fieldset>
+                <legend>Data Pemesan</legend>
+ 
+                <p>
+                    <label for="nama">Nama Lengkap</label><br>
+                    <input
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        placeholder="Contoh: Naila Aprilia"
+                        autocomplete="name"
+                        required>
+                </p>
+ 
+                <p>
+                    <label for="wa">Nomor WhatsApp</label><br>
+                    <input
+                        type="tel"
+                        id="wa"
+                        name="wa"
+                        placeholder="08xxxxxxxxxx"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        required>
+                </p>
+ 
+                <p>
+                    <label for="email">Email</label><br>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="nama@email.com"
+                        autocomplete="email"
+                        required>
+                </p>
+ 
+                <p>
+                    <label for="alamat">Alamat Pengantaran</label><br>
+                    <textarea
+                        id="alamat"
+                        name="alamat"
+                        rows="3"
+                        placeholder="Masukkan alamat lengkap"
+                        autocomplete="street-address"
+                        required></textarea>
+                </p>
+            </fieldset>
+ 
+ 
+            <!-- DETAIL PESANAN -->
+            <fieldset>
+                <legend>Detail Pesanan</legend>
+ 
+                <p>
+                    <label for="produk">Pilih Produk</label><br>
+ 
+                    <!-- value = harga produk (angka tanpa titik), dibaca JavaScript -->
+                    <select id="produk" name="produk" required>
+                        <option value="">-- Pilih Produk --</option>
+                        <option value="45000">Madu Kelulut 250 ml - Rp45.000</option>
+                        <option value="85000">Madu Kelulut 500 ml - Rp85.000</option>
+                        <option value="60000">Propolis - Rp60.000</option>
+                        <option value="50000">Bee Pollen - Rp50.000</option>
+                        <option value="75000">Sarang Madu Kelulut - Rp75.000</option>
+                        <option value="275000">Hampers Madu Kelulut - Rp275.000</option>
+                    </select>
+                </p>
+ 
+                <p>
+                    <label for="jumlah">Jumlah Produk</label><br>
+ 
+                    <input
+                        type="number"
+                        id="jumlah"
+                        name="jumlah"
+                        min="1"
+                        value="1"
+                        required>
+                </p>
+ 
+                <p>
+                    <label for="tanggal">Tanggal Antar</label><br>
+ 
+                    <input
+                        type="date"
+                        id="tanggal"
+                        name="tanggal"
+                        required>
+                </p>
+ 
+                <p>
+                    Metode Pembayaran:<br>
+ 
+                    <input
+                        type="radio"
+                        id="cod"
+                        name="bayar"
+                        value="cod"
+                        checked>
+ 
+                    <label for="cod">Bayar di tempat (COD)</label><br>
+ 
+                    <input
+                        type="radio"
+                        id="transfer"
+                        name="bayar"
+                        value="transfer">
+ 
+                    <label for="transfer">Transfer bank</label>
+                </p>
+ 
+                <p>
+                    <input
+                        type="checkbox"
+                        id="kartu"
+                        name="kartu"
+                        value="ya">
+ 
+                    <label for="kartu">
+                        Tambah kartu ucapan (gratis)
+                    </label>
+                </p>
+            </fieldset>
+ 
+ 
+            <!-- TOTAL BAYAR, PESAN KESALAHAN, DAN TOMBOL -->
+            <!-- id="total" diisi otomatis oleh JavaScript -->
+            <p class="total">Total Bayar: <span id="total">Rp0</span></p>
+ 
+            <!-- id="pesanError" diisi pesan merah jika isian salah -->
+            <p id="pesanError" class="error"></p>
+ 
+            <p class="tombol-form">
+                <button type="submit">Kirim Pesanan</button>
+                <button type="reset">Ulangi</button>
+            </p>
+ 
+        </form>
+ 
+        <!-- Kotak ringkasan: tersembunyi (CSS), dimunculkan JavaScript
+             setelah pesanan lolos validasi -->
+        <div id="ringkasan" class="ringkasan"></div>
+ 
+    </main>
+ 
+ 
+    <!-- ============================================================
+         FOOTER (sama di semua halaman; nama dan NIM wajib ada)
+         ============================================================ -->
+    <footer class="footer-baru">
+ 
+        <div class="footer-konten">
+            <h2>Madu Kelulut Meratus</h2>
+ 
+            <p>
+                Menghadirkan keunikan madu kelulut
+                dari kekayaan alam Meratus.
+            </p>
+ 
+            <div class="footer-kontak">
+                <span>Hubungi kami melalui WhatsApp</span>
+                <a href="https://wa.me/6282254849038"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+ 
+        <div class="footer-bawah">
+            <p>&copy; 2026 Madu Kelulut Meratus. All Rights Reserved.</p>
+            <p>Naila Aprilia - 2510020106</p>
+        </div>
+ 
+    </footer>
+ 
+    <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+ 

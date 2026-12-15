@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  PANDUAN MEMBACA tentang.html  (Madu Kelulut Meratus)
+  Naila Aprilia - 2510020106
+=====================================================================
+ 
+  Urutan halaman dari atas ke bawah:
+ 
+  1. <head>      Pengaturan halaman (judul tab, file CSS).
+  2. HEADER      Navbar yang sama dengan halaman lain.
+                 Menu "Tentang Kami" ditandai class="aktif".
+  3. SEJARAH     Teks pengantar usaha di kiri, gambar di kanan.
+  4. VISI MISI   Visi (paragraf) dan Misi (daftar bernomor <ol>).
+  5. TIM KAMI    Kartu anggota tim. Pembungkus .daftar-tim diatur
+                 dengan Flexbox, sehingga kartu berjajar ke samping
+                 (syarat Tugas 3). Tiap anggota = satu .kartu-tim.
+  6. FOOTER      Kontak WhatsApp, hak cipta, nama dan NIM.
+  7. <script>    JavaScript (menu hamburger), dimuat paling akhir.
+ 
+  CATATAN STRUKTUR
+  - <main> memakai class "halaman-tentang" (tata letak khusus halaman
+    ini), bukan "kontainer" seperti halaman lain.
+  - Memakai satu <h1> saja (judul utama halaman). Judul bagian lain
+    memakai <h2>, dan judul kartu memakai <h3>, agar hierarkinya rapi.
+ 
+  PERBAIKAN DARI VERSI SEBELUMNYA
+  1. Menu: <ul> kosong di dalam <ul> dihapus. Sebelumnya id="menu"
+     menempel di elemen kosong, sehingga tombol hamburger tidak jalan.
+  2. Tombol hamburger diberi type="button" dan aria-label.
+  3. Gambar diberi loading="lazy" (dimuat saat hampir terlihat,
+     lebih ringan).
+  4. Ditambah meta description.
+=====================================================================
+-->
+<html lang="id">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mengenal Madu Kelulut Meratus: sejarah usaha, visi dan misi, serta tim pengelola.">
+ 
+    <title>Tentang Kami - Madu Kelulut Meratus - Naila Aprilia - 2510020106</title>
+ 
+    <link rel="stylesheet" href="css/style.css">
+</head>
+ 
+<body>
+ 
+    <!-- ============================================================
+         HEADER / NAVBAR (sama di semua halaman)
+         ============================================================ -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Madu Kelulut <span>Meratus</span>
+        </a>
+ 
+        <!-- Tombol hamburger: hanya tampil di ponsel -->
+        <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu">&#9776;</button>
+ 
+        <nav>
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html" class="aktif">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="pesan.html">Pesan</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+ 
+    <!-- ============================================================
+         KONTEN UTAMA
+         ============================================================ -->
+    <main class="halaman-tentang">
+ 
+        <!-- SEJARAH USAHA -->
+        <section class="sejarah">
+ 
+            <div class="teks-sejarah">
+                <span class="label-bagian">TENTANG KAMI</span>
+ 
+                <h1>Mengenal Madu Kelulut Meratus</h1>
+ 
+                <p>
+                    <strong>Madu Kelulut Meratus</strong> merupakan
+                    konsep usaha yang mengangkat potensi madu kelulut
+                    sebagai salah satu kekayaan alam Kalimantan Selatan.
+                    Produk ini diperkenalkan untuk menghadirkan pilihan
+                    madu alami yang memiliki karakteristik khas.
+                </p>
+ 
+                <p>
+                    Melalui <em>Madu Kelulut Meratus</em>, kami ingin
+                    memperkenalkan berbagai produk hasil lebah,
+                    mulai dari madu kelulut, propolis, hingga bee pollen.
+                    Kami berharap produk-produk ini dapat semakin dikenal
+                    dan memberikan nilai tambah bagi potensi alam Meratus.
+                </p>
+            </div>
+ 
+            <div class="gambar-sejarah">
+                <img src="img/banner.jpeg"
+                     alt="Produk Madu Kelulut Meratus"
+                     loading="lazy">
+            </div>
+ 
+        </section>
+ 
+ 
+        <!-- VISI DAN MISI -->
+        <section class="visi-misi">
+ 
+            <div class="judul-tentang">
+                <span class="label-bagian">ARAH DAN TUJUAN</span>
+                <h2>Visi dan Misi Kami</h2>
+            </div>
+ 
+            <div class="isi-visi-misi">
+ 
+                <div class="bagian-visi">
+                    <h3>Visi</h3>
+ 
+                    <p>
+                        Menjadi usaha produk lebah yang dikenal karena
+                        kualitas produk, keaslian, dan komitmen dalam
+                        memperkenalkan potensi alam Meratus.
+                    </p>
+                </div>
+ 
+                <div class="bagian-misi">
+                    <h3>Misi</h3>
+ 
+                    <ol>
+                        <li>Menyediakan produk madu kelulut dan olahan lebah.</li>
+                        <li>Memperkenalkan potensi alam Meratus kepada masyarakat.</li>
+                        <li>Memberikan pelayanan yang baik kepada pelanggan.</li>
+                        <li>Mengembangkan pemasaran produk melalui teknologi digital.</li>
+                    </ol>
+                </div>
+ 
+            </div>
+ 
+        </section>
+ 
+ 
+        <!-- TIM KAMI
+             .daftar-tim = pembungkus (diatur Flexbox di CSS)
+             .kartu-tim  = satu kartu anggota -->
+        <section class="tim-kami">
+ 
+            <div class="judul-tentang">
+                <span class="label-bagian">PENGELOLAAN USAHA</span>
+                <h2>Tim Kami</h2>
+ 
+                <p>
+                    Madu Kelulut Meratus dikelola dengan pembagian tugas
+                    yang mendukung pengelolaan produk, pemasaran, dan
+                    pelayanan kepada pelanggan.
+                </p>
+            </div>
+ 
+            <div class="daftar-tim">
+ 
+                <div class="kartu-tim">
+                    <h3>Naila Aprilia</h3>
+                    <span>Pengelola</span>
+ 
+                    <ul>
+                        <li>Mengelola informasi dan katalog produk</li>
+                        <li>Mengatur pemesanan</li>
+                        <li>Melayani pelanggan</li>
+                    </ul>
+                </div>
+ 
+                <div class="kartu-tim">
+                    <h3>Alya Dewina Saufa</h3>
+                    <span>Pengelolaan Produk</span>
+ 
+                    <ul>
+                        <li>Pengelolaan produk madu kelulut</li>
+                        <li>Pengemasan produk</li>
+                    </ul>
+                </div>
+ 
+                <div class="kartu-tim">
+                    <h3>Dhea Salsabila</h3>
+                    <span>Promosi Produk</span>
+ 
+                    <ul>
+                        <li>Promosi melalui media digital</li>
+                        <li>Pengelolaan informasi produk</li>
+                    </ul>
+                </div>
+ 
+            </div>
+ 
+        </section>
+ 
+    </main>
+ 
+ 
+    <!-- ============================================================
+         FOOTER (sama di semua halaman; nama dan NIM wajib ada)
+         ============================================================ -->
+    <footer class="footer-baru">
+ 
+        <div class="footer-konten">
+            <h2>Madu Kelulut Meratus</h2>
+ 
+            <p>
+                Menghadirkan keunikan madu kelulut
+                dari kekayaan alam Meratus.
+            </p>
+ 
+            <div class="footer-kontak">
+                <span>Hubungi kami melalui WhatsApp</span>
+                <a href="https://wa.me/6282254849038"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+ 
+        <div class="footer-bawah">
+            <p>&copy; 2026 Madu Kelulut Meratus. All Rights Reserved.</p>
+            <p>Naila Aprilia - 2510020106</p>
+        </div>
+ 
+    </footer>
+ 
+    <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+ 

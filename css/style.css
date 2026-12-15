@@ -27,6 +27,7 @@ body {
     background-color: var(--latar);
     color: var(--teks);
     line-height: 1.6;
+    padding-top: 74px;
 }
 
 h1, h2, h3 {
@@ -45,6 +46,13 @@ h1, h2, h3 {
     align-items: center;
     padding: 16px 8%;
     background-color: var(--utama);
+
+    /* Navbar tetap di atas saat scroll */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
 }
 
 .logo {
@@ -876,8 +884,16 @@ body.dark-mode textarea {
         flex-wrap: nowrap;
         gap: 10px;
         padding: 14px 3%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
     }
-
+    body {
+    padding-top: 90px;
+    }
+    
     .navbar nav {
         flex: 1;
     }

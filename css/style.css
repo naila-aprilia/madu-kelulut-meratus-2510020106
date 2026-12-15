@@ -1280,4 +1280,66 @@ main > section:not(.hero) > ul {
     transform: translateY(-4px);
 }
 
+/* ===== Tombol Dark Mode ===== */
+.dark-mode-btn {
+    background: var(--emas);
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.dark-mode-btn:hover {
+    transform: rotate(20deg) scale(1.1);
+}
+
+/* ===== Tema Dark Mode ===== */
+body.dark-mode {
+    background-color: #211B16;
+    color: #F8EBD8;
+}
+
+body.dark-mode .navbar {
+    background-color: #30251D;
+}
+
+body.dark-mode section,
+body.dark-mode footer {
+    background-color: #211B16;
+    color: #F8EBD8;
+}
+
+body.dark-mode .card,
+body.dark-mode .produk-card,
+body.dark-mode .form-container {
+    background-color: #382B21;
+    color: #F8EBD8;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode a {
+    color: #F8EBD8;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #30251D;
+    color: #F8EBD8;
+    border-color: #B97828;
+}
+
+body.dark-mode .dark-mode-btn {
+    background-color: #E9B949;
+}
+
 

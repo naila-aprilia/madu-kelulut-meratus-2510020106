@@ -138,3 +138,40 @@ if (tombolKeAtas) {
         });
     });
 }
+
+// ===== 7. Fitur Dark Mode =====
+const tombolMode = document.getElementById("darkMode");
+
+// Mengambil mode yang tersimpan
+const modeTersimpan = localStorage.getItem("mode");
+
+// Menerapkan mode yang tersimpan
+if (modeTersimpan === "gelap") {
+    document.body.classList.add("dark-mode");
+}
+
+// Mengatur ikon tombol
+function ubahIkonMode() {
+    if (tombolMode) {
+        tombolMode.textContent =
+            document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    }
+}
+
+ubahIkonMode();
+
+// Mengganti mode ketika tombol diklik
+if (tombolMode) {
+    tombolMode.addEventListener("click", function () {
+        document.body.classList.toggle("dark-mode");
+
+        // Menyimpan pilihan mode
+        if (document.body.classList.contains("dark-mode")) {
+            localStorage.setItem("mode", "gelap");
+        } else {
+            localStorage.setItem("mode", "terang");
+        }
+
+        ubahIkonMode();
+    });
+}

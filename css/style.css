@@ -1,21 +1,27 @@
+/* =================================
+   1. VARIABEL DAN RESET
+================================= */
+:root {
+    --utama: #B97828;
+    --aksen: #DDA66B;
+    --latar: #FFF8E9;
+    --teks: #593A24;
+    --teks-lembut: #80644D;
+    --teks-redup: #98734D;
+    --emas: #E9B949;
+    --putih: #FFFFFF;
+}
 
-/* 1. RESET DAN VARIABEL WARNA */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --utama: #B97828;
-    --aksen: #DDA66B;
-    --latar: #FFF8E9;
-    --teks: #593A24;
-    --emas: #E9B949;
-    --putih: #FFFFFF;
-}
 
-/* 2. BODY DAN FONT */
+/* =================================
+   2. BODY DAN TIPOGRAFI
+================================= */
 body {
     font-family: 'DM Sans', sans-serif;
     background-color: var(--latar);
@@ -29,7 +35,10 @@ h1, h2, h3 {
     color: var(--teks);
 }
 
-/* 3. NAVBAR DENGAN FLEXBOX */
+
+/* =================================
+   3. NAVBAR
+================================= */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -44,10 +53,6 @@ h1, h2, h3 {
     font-weight: 900;
     color: white;
     text-decoration: none;
-}
-
-.logo span {
-    color: white;
 }
 
 .menu {
@@ -70,12 +75,42 @@ h1, h2, h3 {
     color: var(--teks);
 }
 
-/* 4. HERO BANNER DAN TOMBOL */
+.hamburger {
+    display: none;
+    font-size: 26px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.dark-mode-btn {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--emas);
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dark-mode-btn:hover {
+    transform: rotate(20deg) scale(1.1);
+}
+
+
+/* =================================
+   4. HERO DAN TOMBOL
+================================= */
 .hero {
     text-align: center;
     padding: 80px 8%;
     background:
-        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
         url('../img/landing-page\ .jpeg') center/cover;
     color: white;
 }
@@ -89,7 +124,6 @@ h1, h2, h3 {
 .hero p {
     font-size: 17px;
     margin-bottom: 24px;
-    text-align: center;
 }
 
 .tombol {
@@ -107,7 +141,10 @@ h1, h2, h3 {
     background-color: white;
 }
 
-/* 5. KONTAINER DAN JUDUL */
+
+/* =================================
+   5. KONTAINER DAN JUDUL BAGIAN
+================================= */
 .kontainer {
     padding: 40px 3%;
 }
@@ -118,21 +155,34 @@ h1, h2, h3 {
     color: var(--utama);
 }
 
-/* 6. KARTU PRODUK DENGAN FLEXBOX */
+/* Jarak umum antar bagian di halaman */
+main > section:not(.hero) {
+    margin-bottom: 20px;
+}
+
+main > section:not(.hero) h2 {
+    margin-bottom: 10px;
+}
+
+
+/* =================================
+   6. KARTU PRODUK
+================================= */
 .daftar-kartu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .kartu {
-    flex: 1 1 220px;
-    max-width: 280px;
+    width: 100%;
     background-color: white;
     border-radius: 12px;
     padding: 16px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     text-align: center;
     transition: transform 0.2s;
 }
@@ -158,7 +208,86 @@ h1, h2, h3 {
     text-align: justify;
 }
 
-/* 7. TENTANG KAMI */
+.aksi-produk {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 25px;
+}
+
+
+/* =================================
+   7. MENGAPA MEMILIH KAMI
+================================= */
+.why {
+    padding: 56px 8%;
+    text-align: center;
+}
+
+.why-title {
+    font-size: 2rem;
+}
+
+.why-desc {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.why-card {
+    padding: 20px;
+    text-align: left;
+    background: #FFF7E6;
+    border: 1px solid #F0DFBD;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.why-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(185, 120, 40, 0.15);
+}
+
+.why-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.why-head h3 {
+    font-size: 1rem;
+}
+
+.why-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--utama);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.why-card p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   8. TENTANG KAMI (BERANDA)
+================================= */
 .tentang-kami {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -182,233 +311,96 @@ h1, h2, h3 {
     text-align: justify;
 }
 
-/* KEUNGGULAN PRODUK - DESAIN MINIMALIS */
 
-.keunggulan {
-    padding: 45px 8%;
+/* =================================
+   9. CARA MEMESAN DAN JAM OPERASIONAL
+================================= */
+.cara-pesan-baru {
+    padding: 65px 8%;
+    background-color: #F7EBD7;
 }
 
-.keunggulan h2 {
+.cara-pesan-baru .judul-bawah,
+.jam-operasional-baru .judul-bawah {
     text-align: center;
-    font-size: 28px;
+    margin-bottom: 35px;
+}
+
+.langkah-baru {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.langkah-item {
+    text-align: center;
+    padding: 15px;
+}
+
+.langkah-item span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background-color: var(--utama);
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.langkah-item h3 {
+    font-size: 17px;
     margin-bottom: 10px;
 }
 
-.keunggulan > p {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 35px;
-    font-size: 14px;
+.langkah-item p {
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-.keunggulan > ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    list-style: none;
-    max-width: 1100px;
+.langkah-item a {
+    color: var(--utama);
+    font-weight: 700;
+}
+
+.jam-operasional-baru {
+    padding: 60px 8%;
+}
+
+.daftar-jam {
+    max-width: 650px;
     margin: auto;
 }
 
-.keunggulan > ul > li {
-    background: none;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 10px 5px 18px;
-    margin: 0;
-    border-bottom: 1px solid #E5D3B9;
-}
-
-.keunggulan li strong {
-    display: block;
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.keunggulan li p {
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .keunggulan > ul {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 500px) {
-    .keunggulan > ul {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* 9. CARA MEMESAN DAN JAM OPERASIONAL */
-main > section:not(.hero) {
-    margin-bottom: 20px;
-}
-
-main > section:not(.hero) h2 {
-    margin-bottom: 10px;
-}
-
-main > section:not(.hero) > ol,
-main > section:not(.hero) > ul {
-    padding-left: 25px;
-}
-
-/* 10. TABEL PRODUK */
-.tabel-produk {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: white;
-}
-
-.tabel-produk th {
-    background-color: var(--utama);
-    color: white;
-    padding: 12px;
-}
-
-.tabel-produk td {
-    padding: 12px;
-    text-align: center;
-    border-bottom: 1px solid #eee;
-}
-
-.tabel-produk tbody tr:nth-child(even) {
-    background-color: #FFF3CD;
-}
-
-/* 11. FORMULIR PEMESANAN */
-.form-pesan {
-    max-width: 600px;
-    margin: 0 auto;
-    background-color: white;
-    padding: 24px;
-    border-radius: 12px;
-}
-
-.form-pesan fieldset {
-    border: 1px solid var(--emas);
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 16px;
-}
-
-.form-pesan input[type="text"],
-.form-pesan input[type="tel"],
-.form-pesan input[type="number"],
-.form-pesan input[type="date"],
-.form-pesan input[type="email"],
-.form-pesan select,
-.form-pesan textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-family: inherit;
-}
-
-.form-pesan input:focus,
-.form-pesan select:focus,
-.form-pesan textarea:focus {
-    outline: none;
-    border: 2px solid var(--utama);
-}
-
-.form-pesan button {
-    padding: 10px 24px;
-    border: none;
-    border-radius: 6px;
-    background-color: var(--utama);
-    color: white;
-    cursor: pointer;
-}
-
-.form-pesan button:hover {
-    background-color: var(--aksen);
-}
-
-/* 12. KARTU TIM */
-.daftar-tim {
+.jam-item {
     display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 10px;
+    border-bottom: 1px solid #E5D2B5;
+    font-size: 14px;
 }
 
-.kartu-tim {
-    flex: 1;
-    min-width: 220px;
-    background-color: white;
-    padding: 20px;
-    border-radius: 12px;
-    border-left: 4px solid var(--aksen);
+.jam-item strong {
+    color: var(--utama);
 }
 
-/* 13. FOOTER */
-.footer {
-    background-color: var(--utama);
-    color: white;
-    text-align: center;
-    padding: 25px 20px;
-    margin-top: 40px;
+.jam-item .tutup {
+    color: var(--teks-redup);
 }
 
-.footer h2 {
-    color: white;
-    margin-bottom: 10px;
-}
-
-.footer a {
-    color: white;
-    font-weight: bold;
-}
-
-.footer a:hover {
-    color: var(--emas);
-}
-
-/* 14. RESPONSIVE */
-@media (max-width: 768px) {
-    .navbar {
-        gap: 15px;
-    }
-
-    .menu {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-    }
-
-    .tentang-kami {
-        grid-template-columns: 1fr;
-    }
-
-    .tentang-kami h2 {
-        grid-column: auto;
-    }
-
-    .tentang-kami img {
-        height: auto;
-    }
-}
 
 /* =================================
-   HALAMAN TENTANG KAMI
+   10. HALAMAN TENTANG KAMI
 ================================= */
-
 .halaman-tentang {
     padding: 50px 8%;
 }
 
-/* SEJARAH USAHA */
-
+/* Sejarah usaha */
 .sejarah {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -438,16 +430,14 @@ main > section:not(.hero) > ul {
 }
 
 .gambar-sejarah img {
+    display: block;
     width: 100%;
     height: 300px;
     object-fit: cover;
     border-radius: 14px;
-    display: block;
 }
 
-
-/* VISI DAN MISI */
-
+/* Visi dan misi */
 .visi-misi {
     margin-bottom: 80px;
 }
@@ -476,10 +466,10 @@ main > section:not(.hero) > ul {
 
 .bagian-visi,
 .bagian-misi {
-    background-color: white;
     padding: 28px;
-    border-radius: 12px;
+    background-color: white;
     border-top: 4px solid var(--aksen);
+    border-radius: 12px;
     box-shadow: 0 4px 15px rgba(89, 58, 36, 0.06);
 }
 
@@ -506,9 +496,7 @@ main > section:not(.hero) > ul {
     padding-left: 5px;
 }
 
-
-/* TIM KAMI */
-
+/* Tim kami */
 .tim-kami {
     margin-bottom: 50px;
 }
@@ -520,10 +508,10 @@ main > section:not(.hero) > ul {
 }
 
 .kartu-tim {
-    background-color: white;
     padding: 25px;
-    border-radius: 12px;
+    background-color: white;
     border-top: 4px solid var(--aksen);
+    border-radius: 12px;
     box-shadow: 0 4px 15px rgba(89, 58, 36, 0.07);
     transition: transform 0.3s;
 }
@@ -540,10 +528,10 @@ main > section:not(.hero) > ul {
 
 .kartu-tim span {
     display: inline-block;
-    color: #98734D;
+    margin-bottom: 15px;
+    color: var(--teks-redup);
     font-size: 12px;
     font-weight: 600;
-    margin-bottom: 15px;
 }
 
 .kartu-tim ul {
@@ -556,10 +544,404 @@ main > section:not(.hero) > ul {
 }
 
 
-/* RESPONSIVE */
+/* =================================
+   11. TABEL PRODUK
+================================= */
+.kontainer-tabel {
+    width: 100%;
+    margin: 20px auto 40px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabel-produk {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    background-color: white;
+    border: 1px solid #EEE;
+}
+
+.tabel-produk caption {
+    caption-side: top;
+    padding: 12px;
+    color: var(--teks);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Header */
+.tabel-produk thead th {
+    padding: 17px 10px;
+    background-color: var(--utama);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Proporsi kolom */
+.tabel-produk th:nth-child(1) { width: 14%; }
+.tabel-produk th:nth-child(2) { width: 6%; }
+.tabel-produk th:nth-child(3) { width: 13%; }
+.tabel-produk th:nth-child(4) { width: 19%; }
+.tabel-produk th:nth-child(5) { width: 33%; }
+.tabel-produk th:nth-child(6) { width: 15%; }
+
+/* Isi tabel */
+.tabel-produk tbody td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #F0E4D0;
+    color: var(--teks);
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.6;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabel-produk tbody td:nth-child(5) {
+    color: var(--teks-lembut);
+}
+
+.tabel-produk td.kolom-wilayah {
+    width: 160px;
+    background-color: white;
+    border-right: 1px solid #EEE;
+    color: var(--utama);
+}
+
+/* Warna selang-seling dan hover (hover harus paling akhir) */
+.tabel-produk tbody tr:nth-child(odd)  { background-color: #FFFFFF; }
+.tabel-produk tbody tr:nth-child(even) { background-color: #FFF5DF; }
+.tabel-produk tbody tr:hover           { background-color: #FFE0B2; }
+
+/* Foto produk */
+.tabel-produk tbody img {
+    display: block;
+    width: 85px;
+    height: 95px;
+    margin: auto;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+/* Catatan bawah */
+.tabel-produk tfoot td {
+    padding: 16px;
+    background-color: var(--latar);
+    color: var(--teks-lembut);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =================================
+   12. FORMULIR PEMESANAN
+================================= */
+.intro-form {
+    max-width: 600px;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.form-pesan {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.form-pesan fieldset {
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid var(--emas);
+    border-radius: 8px;
+}
+
+.form-pesan input[type="text"],
+.form-pesan input[type="tel"],
+.form-pesan input[type="number"],
+.form-pesan input[type="date"],
+.form-pesan input[type="email"],
+.form-pesan select,
+.form-pesan textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #CCC;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.form-pesan input:focus,
+.form-pesan select:focus,
+.form-pesan textarea:focus {
+    outline: none;
+    border-color: var(--utama);
+}
+
+.form-pesan button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--utama);
+    color: white;
+    cursor: pointer;
+}
+
+.form-pesan button:hover {
+    background-color: var(--aksen);
+}
+
+.total {
+    color: var(--utama);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.error {
+    color: #C62828;
+}
+
+.ringkasan {
+    display: none;
+    max-width: 600px;
+    margin: 24px auto 0;
+    padding: 20px;
+    background-color: #E8F5E9;
+    border-left: 6px solid #43A047;
+    border-radius: 8px;
+}
+
+
+/* =================================
+   13. FOOTER
+================================= */
+.footer-baru {
+    margin-top: 50px;
+    padding: 40px 8% 20px;
+    background-color: var(--utama);
+    color: white;
+    text-align: center;
+}
+
+.footer-konten h2 {
+    margin-bottom: 10px;
+    color: white;
+    font-size: 25px;
+}
+
+.footer-konten > p {
+    margin-bottom: 22px;
+    color: #FFF3DF;
+    font-size: 14px;
+}
+
+.footer-kontak {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.footer-kontak a {
+    display: inline-block;
+    padding: 10px 24px;
+    background-color: #FFF3DF;
+    border-radius: 25px;
+    color: var(--teks);
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-kontak a:hover {
+    background-color: var(--emas);
+    transform: translateY(-3px);
+}
+
+.footer-bawah {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    color: #FFF3DF;
+    font-size: 12px;
+}
+
+.footer-bawah p {
+    margin: 5px 0;
+}
+
+
+/* =================================
+   14. TOMBOL KEMBALI KE ATAS
+================================= */
+.tombol-ke-atas {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 999;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background-color: #6FAD76;
+    color: #FFFFFF;
+    font-size: 24px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.tombol-ke-atas.tampil {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.tombol-ke-atas:hover {
+    background-color: #315D49;
+    transform: translateY(-4px);
+}
+
+
+/* =================================
+   15. DARK MODE
+================================= */
+body.dark-mode {
+    background-color: #211B16;
+    color: #F8EBD8;
+}
+
+body.dark-mode .navbar {
+    background-color: #30251D;
+}
+
+body.dark-mode section,
+body.dark-mode footer {
+    background-color: #211B16;
+    color: #F8EBD8;
+}
+
+body.dark-mode .kartu,
+body.dark-mode .kartu-tim,
+body.dark-mode .bagian-visi,
+body.dark-mode .bagian-misi,
+body.dark-mode .why-card,
+body.dark-mode .form-pesan {
+    background-color: #382B21;
+    color: #e2c599;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode a {
+    color: #d2c4af;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #30251D;
+    color: #e5d8f8;
+    border-color: var(--utama);
+}
+
+
+/* =================================
+   16. RESPONSIF
+   (urut dari layar besar ke kecil)
+================================= */
+
+/* Layar lebar */
+@media (min-width: 1200px) {
+    .daftar-kartu {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Tablet (601px - 900px): navbar tetap satu baris */
+@media (min-width: 601px) and (max-width: 900px) {
+    .navbar {
+        flex-wrap: nowrap;
+        gap: 10px;
+        padding: 14px 3%;
+    }
+
+    .navbar nav {
+        flex: 1;
+    }
+
+    .logo {
+        font-size: 19px;
+        white-space: nowrap;
+    }
+
+    .menu {
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .menu a {
+        padding: 6px 8px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 900px) {
+    .daftar-kartu,
+    .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
 
 @media (max-width: 768px) {
+    .hero h1 {
+        font-size: 30px;
+    }
 
+    /* Beranda */
+    .tentang-kami {
+        grid-template-columns: 1fr;
+    }
+
+    .tentang-kami h2 {
+        grid-column: auto;
+    }
+
+    .tentang-kami img {
+        height: auto;
+    }
+
+    /* Cara memesan dan jam operasional */
+    .langkah-baru {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .cara-pesan-baru,
+    .jam-operasional-baru {
+        padding: 40px 5%;
+    }
+
+    /* Halaman tentang */
     .halaman-tentang {
         padding: 35px 5%;
     }
@@ -577,516 +959,38 @@ main > section:not(.hero) > ul {
         height: auto;
     }
 
-    .isi-visi-misi {
-        grid-template-columns: 1fr;
-    }
-
+    .isi-visi-misi,
     .daftar-tim {
         grid-template-columns: 1fr;
     }
 
-}
-
-
-/* CARA MEMESAN BARU */
-
-.cara-pesan-baru {
-    padding: 65px 8%;
-    background-color: #F7EBD7;
-}
-
-.cara-pesan-baru .judul-bawah,
-.jam-operasional-baru .judul-bawah {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.langkah-baru {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 35px;
-}
-
-.langkah-item {
-    text-align: center;
-    padding: 15px;
-}
-
-.langkah-item span {
-    display: inline-flex;
-    width: 55px;
-    height: 55px;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background-color: var(--utama);
-    color: white;
-    font-size: 19px;
-    font-weight: 800;
-    margin-bottom: 15px;
-}
-
-.langkah-item h3 {
-    font-size: 17px;
-    margin-bottom: 10px;
-}
-
-.langkah-item p {
-    font-size: 13px;
-    line-height: 1.8;
-    text-align: center;
-}
-
-.langkah-item a {
-    color: var(--utama);
-    font-weight: 700;
-}
-
-
-/* JAM OPERASIONAL BARU */
-
-.jam-operasional-baru {
-    padding: 60px 8%;
-}
-
-.daftar-jam {
-    max-width: 650px;
-    margin: auto;
-}
-
-.jam-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 10px;
-    border-bottom: 1px solid #E5D2B5;
-    font-size: 14px;
-}
-
-.jam-item strong {
-    color: var(--utama);
-}
-
-.jam-item .tutup {
-    color: #98734D;
-}
-
-
-/* ===== Tambahan buatan sendiri ===== */
-.intro-form {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 24px;
-}
-
-.kolom-wilayah {
-  width: 160px;
-}
-
-.form-pesan input:focus,
-.form-pesan select:focus,
-.form-pesan textarea:focus {
-  outline: none;
-  border-color: var(--utama);
-}
-
-.tabel-produk caption {
-  padding: 12px;
-  font-weight: bold;
-  color: var(--utama);
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-    .langkah-baru {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .cara-pesan-baru,
-    .jam-operasional-baru {
-        padding: 40px 5%;
-    }
-}
-
-.form-pesan input:focus,
-.form-pesan select:focus,
-.form-pesan textarea:focus {
-  outline: none;
-  border-color: var(--utama);
-}
-.intro-form {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 24px;
-}
-
-/* FOOTER BARU */
-
-.footer-baru {
-    background-color: var(--utama);
-    color: white;
-    padding: 40px 8% 20px;
-    margin-top: 50px;
-    text-align: center;
-}
-
-.footer-konten h2 {
-    color: white;
-    font-size: 25px;
-    margin-bottom: 10px;
-}
-
-.footer-konten > p {
-    font-size: 14px;
-    margin-bottom: 22px;
-    text-align: center;
-    color: #FFF3DF;
-}
-
-.footer-kontak {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 30px;
-    font-size: 14px;
-}
-
-.footer-kontak a {
-    display: inline-block;
-    background-color: #FFF3DF;
-    color: var(--teks);
-    text-decoration: none;
-    font-weight: 700;
-    padding: 10px 24px;
-    border-radius: 25px;
-    transition: 0.3s;
-}
-
-.footer-kontak a:hover {
-    background-color: var(--emas);
-    transform: translateY(-3px);
-}
-
-.footer-bawah {
-    border-top: 1px solid rgba(255,255,255,0.3);
-    padding-top: 18px;
-    font-size: 12px;
-    color: #FFF3DF;
-}
-
-.footer-bawah p {
-    text-align: center;
-    margin: 5px 0;
-}
-
-.tabel-produk tbody tr td:nth-child(n) {
-  font-weight: normal;
-}
-
-/* =================================
-   HALAMAN PRODUK - KATALOG HARGA
-================================= */
-
-.kontainer-tabel {
-    width: 100%;
-    overflow-x: auto;
-    margin: 20px auto 40px;
-}
-.kolom-wilayah {
-  width: 160px;
-}
-/* ===== 6. Tabel produk ===== */
-.tabel-produk {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-}
-.tabel-produk {
-  border: 1px solid #eee;
-}
-
-.tabel-produk caption {
-  padding: 12px;
-  font-weight: bold;
-}
-
-.tabel-produk th {
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.tabel-produk td {
-  vertical-align: middle;
-  color: var(--teks);
-  font-weight: normal;
-}
-
-.tabel-produk td.kolom-wilayah {
-  font-weight: bold;
-  color: var(--utama);
-  background-color: white;
-  border-right: 1px solid #eee;
-}
-
-.tabel-produk tbody tr:hover {
-  background-color: #ffe0b2;
-}
-
-.tabel-produk th {
-  background-color: var(--utama);
-  color: white;
-  padding: 12px;
-}
-
-.tabel-produk td {
-  padding: 10px;
-  border-bottom: 1px solid #eee;
-  text-align: center;
-}
-
-.tabel-produk tbody tr:nth-child(even) {
-  background-color: #fff3e0;
-}
-/* .tabel-produk {
-    width: 100%;
-    min-width: 850px;
-    border-collapse: separate;
-    border-spacing: 0;
-    table-layout: fixed;
-    background-color: #FFFFFF;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(89, 58, 36, 0.09);
-}
-
-/* Judul tabel */
-.tabel-produk caption {
-    caption-side: top;
-    padding: 15px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--teks);
-}
-
-/* Header */
-.tabel-produk thead th {
-    background-color: var(--utama);
-    color: white;
-    padding: 17px 10px;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-}
-
-/* Proporsi kolom */
-.tabel-produk th:nth-child(1) { width: 14%; }
-.tabel-produk th:nth-child(2) { width: 6%; }
-.tabel-produk th:nth-child(3) { width: 13%; }
-.tabel-produk th:nth-child(4) { width: 19%; }
-.tabel-produk th:nth-child(5) { width: 33%; }
-.tabel-produk th:nth-child(6) { width: 15%; }
-
-/* Isi tabel */
-.tabel-produk tbody td {
-    padding: 15px 12px;
-    text-align: center;
-    vertical-align: middle;
-    font-size: 13px;
-    line-height: 1.6;
-    border-bottom: 1px solid #F0E4D0;
-}
-
-/* Warna selang-seling */
-.tabel-produk tbody tr:nth-child(odd) {
-    background-color: #FFFFFF;
-}
-
-.tabel-produk tbody tr:nth-child(even) {
-    background-color: #FFF5DF;
-}
-
-
-/* Kategori 
-.tabel-produk tbody td:first-child {
-    font-weight: 700;
-    color: var(--utama);
-}
-
-/* Nama produk */
-.tabel-produk tbody td:nth-child(4) {
-    font-weight: 700;
-    color: var(--teks);
-}
-
-/* Keterangan */
-.tabel-produk tbody td:nth-child(5) {
-    color: #80644D;
-}
-
-/* Harga 
-.tabel-produk tbody td:last-child {
-    font-weight: 700;
-    color: var(--utama);
-    white-space: nowrap;
-}
-
-/* Foto produk */
-.tabel-produk tbody img {
-    width: 85px;
-    height: 95px;
-    object-fit: cover;
-    border-radius: 9px;
-    display: block;
-    margin: auto;
-}
-
-/* Catatan bawah */
-.tabel-produk tfoot td {
-    padding: 16px;
-    background-color: #FFF8E9;
-    color: #80644D;
-    text-align: center;
-    font-size: 12px;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
+    /* Tabel */
     .kontainer-tabel {
         margin-top: 10px;
     }
 }
 
-.tabel-produk caption {
-  padding: 12px;
-}
-
-/* ===== 9. Pertemuan 4: Grid untuk kartu ===== */
-.daftar-kartu {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.kartu {
-    width: auto;
-}
-
-
-/* =================================
-   10. HAMBURGER DAN RESPONSIVE
-================================= */
-
-.hamburger {
-    display: none;
-    font-size: 26px;
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
-}
-
-/* =================================
-   11. SUSUNAN KARTU PRODUK
-================================= */
-
-.daftar-kartu {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 900px;
-    width: 100%;
-    margin: 0 auto;
-}
-
-.kartu {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-/* Tombol semua produk */
-
-.aksi-produk {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin-top: 25px;
-}
-
-/* =================================
-   12. TOTAL DAN RINGKASAN PESANAN
-================================= */
-
-.total {
-    font-size: 20px;
-    font-weight: bold;
-    color: var(--utama);
-}
-
-.error {
-    color: #c62828;
-}
-
-.ringkasan {
-    display: none;
-    max-width: 600px;
-    margin: 24px auto 0;
-    padding: 20px;
-    background-color: #e8f5e9;
-    border-left: 6px solid #43a047;
-    border-radius: 8px;
-}
-
-/* =================================
-   13. RESPONSIVE TABLET
-================================= */
-
-@media (max-width: 900px) {
-    .daftar-kartu {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-}
-
-/* =================================
-   14. RESPONSIVE HP
-================================= */
-
+/* HP */
 @media (max-width: 600px) {
-
-    /* Navbar sejajar horizontal */
     .navbar {
-        display: flex;
-        flex-direction: row;
         flex-wrap: wrap;
         justify-content: flex-start;
-        align-items: center;
         gap: 12px;
         padding: 12px 5%;
     }
 
-    /* Hamburger di sebelah kiri */
     .hamburger {
         display: block;
         order: 0;
         flex-shrink: 0;
     }
 
-    /* Nama website di samping hamburger */
     .logo {
         order: 1;
         font-size: 18px;
-        margin: 0;
     }
 
-    /* Menu navigasi di bawah navbar */
-    nav {
+    .navbar nav {
         order: 2;
         width: 100%;
     }
@@ -1109,12 +1013,6 @@ main > section:not(.hero) > ul {
         width: 100%;
     }
 
-    /* Kartu produk */
-    .daftar-kartu {
-        grid-template-columns: 1fr;
-    }
-
-    /* Hero */
     .hero {
         padding: 48px 6%;
     }
@@ -1123,223 +1021,8 @@ main > section:not(.hero) > ul {
         font-size: 26px;
     }
 
-    /* Bagian keunggulan */
-    .keunggulan > ul {
-        grid-template-columns: 1fr;
-    }
-
-    /* Cara memesan */
-    .langkah-baru {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .cara-pesan-baru,
-    .jam-operasional-baru {
-        padding: 40px 5%;
-    }
-
-    /* Tentang kami */
-    .tentang-kami {
-        grid-template-columns: 1fr;
-    }
-
-    .tentang-kami h2 {
-        grid-column: auto;
-    }
-
-    .tentang-kami img {
-        height: auto;
-    }
-
-    .halaman-tentang {
-        padding: 35px 5%;
-    }
-
-    .sejarah {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .isi-visi-misi {
-        grid-template-columns: 1fr;
-    }
-
-    .daftar-tim {
+    .daftar-kartu,
+    .why-grid {
         grid-template-columns: 1fr;
     }
 }
-
-/* TABEL RESPONSIVE UNTUK HP */
-
-.kontainer-tabel {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
-.tabel-produk {
-    width: 100%;
-    min-width: 750px;
-    border-collapse: collapse;
-}
-
-.tabel-produk th,
-.tabel-produk td {
-    padding: 12px;
-    white-space: normal;
-}
-
-/* =================================
-   RESPONSIVE TABLET (601px - 900px)
-================================= */
-
-@media (min-width: 601px) and (max-width: 900px) {
-
-    .navbar {
-        flex-wrap: nowrap;
-        padding: 14px 3%;
-        gap: 10px;
-    }
-
-    .logo {
-        font-size: 19px;
-        white-space: nowrap;
-    }
-
-    .navbar nav {
-        flex: 1;
-    }
-
-    .menu {
-        justify-content: flex-end;
-        flex-wrap: nowrap;
-        gap: 6px;
-    }
-
-    .menu a {
-        font-size: 14px;
-        padding: 6px 8px;
-        white-space: nowrap;
-    }
-}
-
-/* =================================
-   LATIHAN 4.1 - LAYAR LEBAR
-================================= */
-
-@media (min-width: 1200px) {
-    .daftar-kartu {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-
-/* ===== TOMBOL KEMBALI KE ATAS ===== */
-.tombol-ke-atas {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 46px;
-    height: 46px;
-
-    border: none;
-    border-radius: 50%;
-
-    background-color: #6FAD76;
-    color: #ffffff;
-
-    font-size: 24px;
-    font-weight: normal;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-
-    transition: all 0.3s ease;
-    z-index: 999;
-}
-
-/* Saat tombol muncul */
-.tombol-ke-atas.tampil {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/* Efek saat diarahkan mouse */
-.tombol-ke-atas:hover {
-    background-color: #315D49;
-    transform: translateY(-4px);
-}
-
-/* ===== Tombol Dark Mode ===== */
-.dark-mode-btn {
-    background: var(--emas);
-    border: none;
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    font-size: 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: 0.3s;
-}
-
-.dark-mode-btn:hover {
-    transform: rotate(20deg) scale(1.1);
-}
-
-/* ===== Tema Dark Mode ===== */
-body.dark-mode {
-    background-color: #211B16;
-    color: #F8EBD8;
-}
-
-body.dark-mode .navbar {
-    background-color: #30251D;
-}
-
-body.dark-mode section,
-body.dark-mode footer {
-    background-color: #211B16;
-    color: #F8EBD8;
-}
-
-body.dark-mode .card,
-body.dark-mode .produk-card,
-body.dark-mode .form-container {
-    background-color: #382B21;
-    color: #F8EBD8;
-}
-
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode p,
-body.dark-mode a {
-    color: #F8EBD8;
-}
-
-body.dark-mode input,
-body.dark-mode select,
-body.dark-mode textarea {
-    background-color: #30251D;
-    color: #F8EBD8;
-    border-color: #B97828;
-}
-
-body.dark-mode .dark-mode-btn {
-    background-color: #E9B949;
-}
-
-

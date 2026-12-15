@@ -1,36 +1,10 @@
 <!DOCTYPE html>
 <!--
 =====================================================================
-  PANDUAN MEMBACA tentang.html  (Madu Kelulut Meratus)
-  Naila Aprilia - 2510020106
-=====================================================================
- 
-  Urutan halaman dari atas ke bawah:
- 
-  1. <head>      Pengaturan halaman (judul tab, file CSS).
-  2. HEADER      Navbar yang sama dengan halaman lain.
-                 Menu "Tentang Kami" ditandai class="aktif".
-  3. SEJARAH     Teks pengantar usaha di kiri, gambar di kanan.
-  4. VISI MISI   Visi (paragraf) dan Misi (daftar bernomor <ol>).
-  5. TIM KAMI    Kartu anggota tim. Pembungkus .daftar-tim diatur
-                 dengan Flexbox, sehingga kartu berjajar ke samping
-                 (syarat Tugas 3). Tiap anggota = satu .kartu-tim.
-  6. FOOTER      Kontak WhatsApp, hak cipta, nama dan NIM.
-  7. <script>    JavaScript (menu hamburger), dimuat paling akhir.
- 
-  CATATAN STRUKTUR
-  - <main> memakai class "halaman-tentang" (tata letak khusus halaman
-    ini), bukan "kontainer" seperti halaman lain.
-  - Memakai satu <h1> saja (judul utama halaman). Judul bagian lain
-    memakai <h2>, dan judul kartu memakai <h3>, agar hierarkinya rapi.
- 
-  PERBAIKAN DARI VERSI SEBELUMNYA
-  1. Menu: <ul> kosong di dalam <ul> dihapus. Sebelumnya id="menu"
-     menempel di elemen kosong, sehingga tombol hamburger tidak jalan.
-  2. Tombol hamburger diberi type="button" dan aria-label.
-  3. Gambar diberi loading="lazy" (dimuat saat hampir terlihat,
-     lebih ringan).
-  4. Ditambah meta description.
+  NAMA      : Naila Aprilia
+  NPM       : 2510020106
+  KELAS     : 3A  SISTEM INFORMASI REGULER BANJARMASIN
+  PRAKTIKUM : PEMROGRAMAN WEB  
 =====================================================================
 -->
 <html lang="id">
@@ -229,7 +203,10 @@
         </div>
  
     </footer>
- 
+    <!-- Tombol kembali ke atas -->
+    <button id="keAtas" class="tombol-ke-atas" aria-label="Kembali ke atas">
+    ↑
+    </button>   
     <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
     <script src="js/script.js"></script>
 </body>

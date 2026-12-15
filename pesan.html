@@ -1,45 +1,10 @@
 <!DOCTYPE html>
 <!--
 =====================================================================
-  PANDUAN MEMBACA pesan.html  (Madu Kelulut Meratus)
-  Naila Aprilia - 2510020106
-=====================================================================
- 
-  Urutan halaman dari atas ke bawah:
- 
-  1. <head>     Pengaturan halaman (judul tab, file CSS).
-  2. HEADER     Navbar yang sama dengan halaman lain.
-                Menu "Pesan" ditandai class="aktif".
-  3. FORMULIR   Dua kelompok isian (fieldset):
-                a. Data Pemesan   : nama, WhatsApp, email, alamat
-                b. Detail Pesanan : produk, jumlah, tanggal, pembayaran
-                Lalu Total Bayar, pesan kesalahan, dan tombol kirim.
-  4. RINGKASAN  Kotak hijau yang dimunculkan JavaScript setelah
-                pesanan berhasil dikirim.
-  5. FOOTER     Kontak WhatsApp, hak cipta, nama dan NIM.
-  6. <script>   JavaScript, dimuat paling akhir.
- 
-  ID YANG DIPAKAI JAVASCRIPT (js/script.js) - JANGAN DIUBAH SEMBARANGAN
-  - hamburger, menu  : tombol dan menu di ponsel
-  - formPesan        : formulir (untuk menangkap event "submit")
-  - nama, wa         : isian yang divalidasi
-  - produk, jumlah   : dipakai menghitung total
-  - total            : tempat tulisan Total Bayar
-  - pesanError       : tempat pesan kesalahan berwarna merah
-  - ringkasan        : kotak hijau ringkasan pesanan
- 
-  Value setiap <option> pada pilihan produk berisi harga dalam angka
-  tanpa titik (contoh 45000). JavaScript membacanya dengan parseInt().
- 
-  PERBAIKAN DARI VERSI SEBELUMNYA
-  1. Menu: <ul> kosong di dalam <ul> dihapus. Sebelumnya id="menu"
-     menempel di elemen kosong, sehingga tombol hamburger tidak jalan.
-  2. DITAMBAH <div id="ringkasan" class="ringkasan"></div> setelah
-     </form>. Tanpa elemen ini JavaScript error saat tombol Kirim
-     Pesanan ditekan dan kotak ringkasan tidak pernah muncul.
-  3. Tombol hamburger diberi type="button" dan aria-label.
-  4. Isian nama, WhatsApp, email, dan alamat diberi autocomplete.
-  5. Isian WhatsApp diberi inputmode="numeric" (keyboard angka di HP).
+  NAMA      : Naila Aprilia
+  NPM       : 2510020106
+  KELAS     : 3A  SISTEM INFORMASI REGULER BANJARMASIN
+  PRAKTIKUM : PEMROGRAMAN WEB  
 =====================================================================
 -->
 <html lang="id">
@@ -219,9 +184,18 @@
             </fieldset>
  
  
-            <!-- TOTAL BAYAR, PESAN KESALAHAN, DAN TOMBOL -->
-            <!-- id="total" diisi otomatis oleh JavaScript -->
-            <p class="total">Total Bayar: <span id="total">Rp0</span></p>
+           <!-- RINCIAN PEMBAYARAN -->
+            <div class="rincian-pembayaran">
+
+                <p>Subtotal: <span id="subtotal">Rp0</span></p>
+
+                <p>Ongkos Kirim: <span id="ongkir">Rp0</span></p>
+
+                <p class="total">
+                    Total Bayar: <strong id="total">Rp0</strong>
+                </p>
+
+            </div>
  
             <!-- id="pesanError" diisi pesan merah jika isian salah -->
             <p id="pesanError" class="error"></p>
@@ -269,7 +243,11 @@
         </div>
  
     </footer>
- 
+    
+    <!-- Tombol kembali ke atas -->
+    <button id="keAtas" class="tombol-ke-atas" aria-label="Kembali ke atas">
+    ↑
+    </button>
     <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
     <script src="js/script.js"></script>
 </body>

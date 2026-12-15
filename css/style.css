@@ -1189,3 +1189,95 @@ main > section:not(.hero) > ul {
     padding: 12px;
     white-space: normal;
 }
+
+/* =================================
+   RESPONSIVE TABLET (601px - 900px)
+================================= */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: nowrap;
+        padding: 14px 3%;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 19px;
+        white-space: nowrap;
+    }
+
+    .navbar nav {
+        flex: 1;
+    }
+
+    .menu {
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .menu a {
+        font-size: 14px;
+        padding: 6px 8px;
+        white-space: nowrap;
+    }
+}
+
+/* =================================
+   LATIHAN 4.1 - LAYAR LEBAR
+================================= */
+
+@media (min-width: 1200px) {
+    .daftar-kartu {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ===== TOMBOL KEMBALI KE ATAS ===== */
+.tombol-ke-atas {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 46px;
+    height: 46px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #6FAD76;
+    color: #ffffff;
+
+    font-size: 24px;
+    font-weight: normal;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+/* Saat tombol muncul */
+.tombol-ke-atas.tampil {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Efek saat diarahkan mouse */
+.tombol-ke-atas:hover {
+    background-color: #315D49;
+    transform: translateY(-4px);
+}
+
+

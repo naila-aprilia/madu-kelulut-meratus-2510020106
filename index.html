@@ -1,39 +1,10 @@
 <!DOCTYPE html>
 <!--
 =====================================================================
-  PANDUAN MEMBACA index.html  (Madu Kelulut Meratus)
-  Naila Aprilia - 2510020106
-=====================================================================
- 
-  Halaman ini disusun dari atas ke bawah seperti berikut:
- 
-  1. <head>      Pengaturan halaman (judul tab, font, file CSS).
-  2. HEADER      Navbar: logo di kiri, menu di kanan.
-                 Di ponsel menu disembunyikan, dibuka dengan tombol ☰.
-  3. HERO        Banner besar di paling atas dengan tombol "Lihat Produk".
-  4. PRODUK      Kartu produk unggulan (CSS Grid: 3 kolom di laptop,
-                 2 di tablet, 1 di ponsel).
-  5. KEUNGGULAN  Alasan memilih Madu Kelulut Meratus.
-  6. CARA PESAN  Tiga langkah memesan.
-  7. JAM         Jam operasional.
-  8. FOOTER      Kontak WhatsApp, hak cipta, nama dan NIM.
-  9. <script>    JavaScript (menu hamburger) dimuat PALING AKHIR,
-                 supaya semua elemen HTML sudah ada saat JavaScript jalan.
- 
-  HUBUNGAN HTML - CSS - JAVASCRIPT
-  - class="..."  -> dipakai CSS (css/style.css) untuk tampilan.
-  - id="..."     -> dipakai JavaScript (js/script.js) untuk mencari elemen.
-                    Di halaman ini: id="hamburger" dan id="menu".
- 
-  PERBAIKAN DARI VERSI SEBELUMNYA
-  1. Menu hamburger: dulu ada <ul> kosong di dalam <ul>, sehingga id="menu"
-     menempel di elemen kosong dan tombol ☰ tidak membuka menu. Sekarang
-     hanya ada satu <ul class="menu" id="menu">.
-  2. Tombol hamburger diberi type="button" dan aria-label (aksesibilitas).
-  3. Kartu produk diberi harga (class "harga") sesuai halaman Pesan.
-  4. Ditambah meta description (ringkasan halaman untuk mesin pencari).
-  5. Gambar diberi loading="lazy" (dimuat saat hampir terlihat, lebih ringan).
-  6. Ditambah tombol "Lihat Semua Produk" di bawah kartu.
+  NAMA      : Naila Aprilia
+  NPM       : 2510020106
+  KELAS     : 3A  SISTEM INFORMASI REGULER BANJARMASIN
+  PRAKTIKUM : PEMROGRAMAN WEB  
 =====================================================================
 -->
 <html lang="id">
@@ -310,7 +281,10 @@
         </div>
  
     </footer>
- 
+     <!-- Tombol kembali ke atas -->
+    <button id="keAtas" class="tombol-ke-atas" aria-label="Kembali ke atas">
+    ↑
+    </button>
     <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
     <script src="js/script.js"></script>
 </body>

@@ -1,38 +1,10 @@
 <!DOCTYPE html>
 <!--
 =====================================================================
-  PANDUAN MEMBACA kontak.html  (Madu Kelulut Meratus)
-  Naila Aprilia - 2510020106
-=====================================================================
- 
-  Urutan halaman dari atas ke bawah:
- 
-  1. <head>     Pengaturan halaman (judul tab, file CSS).
-  2. HEADER     Navbar yang sama dengan halaman lain.
-                Menu "Kontak" ditandai class="aktif".
-  3. LOKASI     Tabel cabang (class "tabel-produk", sama dengan tabel
-                di halaman Produk). Memakai rowspan dan colspan untuk
-                menggabung sel.
-  4. KRITIK     Formulir kritik dan saran (class "form-pesan", sama
-                dengan formulir di halaman Pesan).
-  5. FOOTER     Kontak WhatsApp, hak cipta, nama dan NIM.
-  6. <script>   JavaScript (menu hamburger), dimuat paling akhir.
- 
-  HUBUNGAN HTML - CSS - JAVASCRIPT
-  - class="..."  -> dipakai CSS untuk tampilan.
-  - id="..."     -> dipakai JavaScript. Di sini: id="hamburger" dan
-                    id="menu" (untuk tombol dan menu di ponsel).
- 
-  PERBAIKAN DARI VERSI SEBELUMNYA
-  1. Menu: dulu ada <ul> kosong di dalam <ul>, sehingga id="menu"
-     menempel di elemen kosong dan tombol hamburger tidak berfungsi.
-     Sekarang hanya satu <ul class="menu" id="menu">.
-  2. Tombol hamburger diberi type="button" dan aria-label.
-  3. Tabel dibungkus <div class="tabel-gulir"> agar di ponsel bisa
-     digeser ke samping, tidak terpotong.
-  4. Judul kolom diberi scope="col" (membantu pembaca layar).
-  5. Isian nama dan email diberi autocomplete agar browser bisa
-     mengisi otomatis.
+  NAMA      : Naila Aprilia
+  NPM       : 2510020106
+  KELAS     : 3A  SISTEM INFORMASI REGULER BANJARMASIN
+  PRAKTIKUM : PEMROGRAMAN WEB  
 =====================================================================
 -->
 <html lang="id">
@@ -261,7 +233,10 @@
         </div>
  
     </footer>
- 
+    <!-- Tombol kembali ke atas -->
+    <button id="keAtas" class="tombol-ke-atas" aria-label="Kembali ke atas">
+    ↑
+    </button>
     <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
     <script src="js/script.js"></script>
 </body>

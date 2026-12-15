@@ -1,40 +1,10 @@
 <!DOCTYPE html>
 <!--
 =====================================================================
-  PANDUAN MEMBACA produk.html  (Madu Kelulut Meratus)
-  Naila Aprilia - 2510020106
-=====================================================================
- 
-  Urutan halaman dari atas ke bawah:
- 
-  1. <head>     Pengaturan halaman (judul tab, file CSS).
-  2. HEADER     Navbar yang sama dengan halaman lain.
-                Menu "Produk" ditandai class="aktif".
-  3. TABEL      Daftar produk dan harga (class "tabel-produk").
-                Struktur tabel:
-                - <caption>  judul tabel
-                - <thead>    baris judul kolom
-                - <tbody>    isi: satu baris per produk
-                - <tfoot>    catatan di bawah tabel
-  4. FOOTER     Kontak WhatsApp, hak cipta, nama dan NIM.
-  5. <script>   JavaScript (menu hamburger), dimuat paling akhir.
- 
-  MEMBACA rowspan PADA TABEL INI
-  - "Madu Kelulut" memakai rowspan="2" -> menggabung 2 baris
-    (produk 1 dan 2). Karena itu baris produk 2 tidak punya sel
-    Kategori lagi.
-  - "Olahan Lebah" memakai rowspan="3" -> menggabung produk 3, 4, 5.
-  - "Paket" hanya 1 baris, jadi tidak perlu rowspan.
- 
-  PERBAIKAN DARI VERSI SEBELUMNYA
-  1. Menu: <ul> kosong di dalam <ul> dihapus. Sebelumnya id="menu"
-     menempel di elemen kosong, sehingga tombol hamburger tidak jalan.
-  2. Tombol hamburger diberi type="button" dan aria-label.
-  3. Pembungkus tabel diberi class tambahan "tabel-gulir" agar tabel
-     bisa digeser ke samping di ponsel (tidak terpotong).
-  4. Judul kolom diberi scope="col" (membantu pembaca layar).
-  5. Foto produk diberi loading="lazy" (dimuat saat hampir terlihat).
-  6. Ditambah meta description.
+  NAMA      : Naila Aprilia
+  NPM       : 2510020106
+  KELAS     : 3A  SISTEM INFORMASI REGULER BANJARMASIN
+  PRAKTIKUM : PEMROGRAMAN WEB  
 =====================================================================
 -->
 <html lang="id">
@@ -198,7 +168,10 @@
         </div>
  
     </footer>
- 
+    <!-- Tombol kembali ke atas -->
+    <button id="keAtas" class="tombol-ke-atas" aria-label="Kembali ke atas">
+    ↑
+    </button>
     <!-- JavaScript dimuat paling akhir agar semua elemen di atas sudah ada -->
     <script src="js/script.js"></script>
 </body>
